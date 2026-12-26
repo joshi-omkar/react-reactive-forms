@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { AbstractControl } from "../core/AbstractControl";
-import { useFormContext } from "./context";
+import { useFormContext } from "../context/FormContext";
+import { AbstractControl } from "@react-formflow/core";
+
 
 export function useControl<T = any>(name: string) {
   const form = useFormContext();
