@@ -10,11 +10,18 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@lezer/highlight": "^1.2.5",
     "@react-formflow/core": "workspace:*",
     "@react-formflow/react": "workspace:*",
+    "@react-formflow/validators": "workspace:*",
+    "codemirror": "^6.0.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "@react-formflow/validators": "workspace:*"
+    "sucrase": "^3.35.1"
   },
   "devDependencies": {
     "@types/react": "^18.2.0",
