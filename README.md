@@ -1,206 +1,189 @@
-# Simple Form Kit
+# React Formflow
 
-A lightweight, zero-dependency React form state and validation library inspired by Angular Reactive Forms.
+A typed form library for React. A form is plain data plus rules, and everything else, such as whether it's valid or has unsaved changes, is worked out from them.
 
-- ✅ Zero runtime dependencies
-- ✅ Type-safe
-- ✅ Composable validators
-- ✅ Context-based architecture
-- ✅ Tree-shakeable
-- ✅ Lightweight & fast
+The design follows [Angular signal forms](https://angular.dev/guide/forms/signals/overview), but nothing here depends on Angular.
 
----
+- Typed fields, including nested objects and arrays, with no string paths
+- Rules that can depend on other fields, or run asynchronously
+- Components re-render only when their own field changes
+- Works without React too
+- One small runtime dependency, [`@preact/signals-core`](https://github.com/preactjs/signals)
 
-## Installation
+## Packages
 
-```bash
-npm i reactive-formify
-```
+| Package | Contents |
+|---|---|
+| `@react-formflow/core` | The form engine: `createForm`, `validate`, `validateAsync`, `each` |
+| `@react-formflow/react` | `useForm`, `useField`, `useFormState`, `FormProvider`, `useFormContext` |
+| `@react-formflow/validators` | `required`, `minLength`, `maxLength`, `pattern`, `email` |
 
----
+The packages aren't on npm yet. To try them, clone this repository and [run the playground](#development).
 
-## Quick Start
+## Quick start
 
 ```tsx
-import React from "react";
-import {
-  useForm,
-  FormProvider,
-  required,
-  minLength
-} from "reactive-formify";
+import type { Field } from '@react-formflow/core'
+import { useField, useForm } from '@react-formflow/react'
+import { email, minLength, required } from '@react-formflow/validators'
 
-function MyForm() {
+function LoginForm() {
   const form = useForm({
-    initialValues: {
-      name: "",
-      password: ""
-    }
-  });
+    initialValues: { email: '', password: '' },
+    rules: (f) => {
+      required(f.email, { message: 'Email is required' })
+      email(f.email, { message: 'Enter a valid email' })
+      minLength(f.password, 6, { message: 'Minimum 6 characters' })
+    },
+  })
 
   return (
-    <FormProvider form={form}>
-      <form onSubmit={form.handleSubmit(console.log)}>
-        <input
-          value={form.values.name}
-          onChange={(e) => form.setValue("name", e.target.value)}
-        />
-        {form.errors.name && <p>{form.errors.name}</p>}
+    <form onSubmit={form.handleSubmit((value) => console.log(value))}>
+      <TextField label="Email" field={form.fields.email} />
+      <TextField label="Password" field={form.fields.password} />
+      <button type="submit">Log in</button>
+    </form>
+  )
+}
 
-        <input
-          type="password"
-          value={form.values.password}
-          onChange={(e) => form.setValue("password", e.target.value)}
-        />
-        {form.errors.password && <p>{form.errors.password}</p>}
-
-        <button type="submit">Submit</button>
-      </form>
-    </FormProvider>
-  );
+function TextField({ label, field }: { label: string; field: Field<string> }) {
+  const { input, touched, errors } = useField(field)
+  return (
+    <label>
+      {label}
+      <input {...input} />
+      {touched && errors[0] && <p>{errors[0].message}</p>}
+    </label>
+  )
 }
 ```
 
----
+`rules` runs once, when the form is created. If a rule depends on something that changes, put that value in the form.
 
-## Validators
+## Reading state
 
-Built-in validators:
+`useField(field)` returns the state of one field, and `useFormState(form)` that of the whole form.
 
-- `required`
-- `minLength`
-- `maxLength`
-- `pattern`
-- `email`
-- `composeValidators`
+| Property | Meaning |
+|---|---|
+| `value` | The current value |
+| `errors` | A list of `{ kind, message? }` from this field's own rules |
+| `valid` | Every rule passes, here and in all child fields |
+| `invalid` | A rule fails, here or in a child field |
+| `pending` | Nothing has failed, but an async rule is still running |
+| `dirty` | The value differs from the initial value. Changing it back makes the field clean again |
+| `touched` | The field, or one inside it, lost focus or was submitted |
+| `rows` | The rows of an array field |
+| `submitting` | The form is being submitted (`useFormState` only) |
 
-### Example
+`useField` also returns `setValue`, `touch` and `reset`. For fields that hold a string, `input` has the props for a text input. For anything else, use `setValue`:
 
-```ts
-import { required, minLength } from "reactive-formify";
+```tsx
+const terms = useField(form.fields.terms)
 
-const nameValidator = composeValidators(
-  required("Name is required"),
-  minLength(3, "Minimum 3 characters")
-);
+<input
+  type="checkbox"
+  checked={terms.value}
+  onChange={(e) => terms.setValue(e.target.checked)}
+/>
 ```
 
----
+## Rules
 
-## API
-
-### `useForm(options)`
-
-Creates and manages form state.
-
-#### Options
+Built-in rules take a `message`, and a `when` condition:
 
 ```ts
-{
-  initialValues: Record<string, any>;
-}
+required(f.company, {
+  message: 'Company is required',
+  when: ({ valueOf }) => valueOf(f.accountType) === 'business',
+})
 ```
 
-#### Returns
+`required` rejects empty text, empty arrays, `null`, `undefined`, `NaN` and `false`. The other rules accept empty values, so add `required` if a value must be given.
+
+Write your own with `validate`. A rule runs again when any field it reads with `valueOf` changes:
 
 ```ts
-{
-  values: FormValues;
-  errors: FormErrors;
-  touched: Record<string, boolean>;
-  setValue: (path: string, value: any) => void;
-  handleSubmit: (onValid: (values) => void) => (e) => void;
-  reset: () => void;
-}
+validate(f.confirm, ({ value, valueOf }) =>
+  value === valueOf(f.password) ? null : { kind: 'mismatch' }
+)
 ```
 
----
+### Async rules
 
-### `FormProvider`
+```ts
+validateAsync(
+  f.username,
+  async ({ value, signal }) => {
+    const response = await fetch(`/api/users/${encodeURIComponent(value)}`, { signal })
+    return response.ok ? { kind: 'taken', message: 'Already taken' } : null
+  },
+  { debounce: 300 }
+)
+```
 
-Provides form instance through React context.
+- An async rule runs only once the field's other rules pass.
+- When the value changes, `signal` is aborted and the old result is ignored.
+- If the rule throws, the field gets an `asyncValidation` error with the `cause`. Submitting tries again.
+
+## Arrays
+
+```tsx
+const form = useForm({
+  initialValues: { phones: [{ number: '' }] },
+  rules: (f) => each(f.phones, (phone) => required(phone.number)),
+})
+const phones = useField(form.fields.phones)
+
+{phones.rows.map((row, index) => (
+  <div key={row.key}>
+    <TextField label="Phone" field={row.field.number} />
+    <button type="button" onClick={() => phones.remove(index)}>Remove</button>
+  </div>
+))}
+<button type="button" onClick={() => phones.append({ number: '' })}>Add</button>
+```
+
+There is also `insert(index, value)` and `move(from, to)`. A row's state and `key` stay with it when other rows change.
+
+## Submitting and resetting
+
+`form.handleSubmit(onValid, onInvalid?)` touches every field, waits for async rules, then calls one of the two. `onInvalid` receives every error with the `path` of its field. Submitting again is ignored until `onValid` has finished, including any promise it returns.
+
+`form.reset()` restores the initial values. To make saved data the new starting point, pass it in:
+
+```ts
+form.reset(form.fields, savedValues)
+```
+
+## Sharing a form
 
 ```tsx
 <FormProvider form={form}>
-  {children}
+  <Address />
 </FormProvider>
+
+const form = useFormContext<MyFormValues>()
 ```
 
----
-
-### `useFormContext()`
-
-Access form instance from nested components.
-
-```tsx
-const form = useFormContext();
-```
-
----
-
-## Composing Validators
+A form can also be made outside React and passed to `useForm`:
 
 ```ts
-import { composeValidators } from "reactive-formify";
+const form = createForm({ initialValues: { name: '' } })
 
-const validator = composeValidators(
-  required(),
-  minLength(5)
-);
+form.setValue(form.fields.name, 'Ada')
+form.getState(form.fields.name).dirty // true
+const unsubscribe = form.subscribe(() => console.log(form.getState().value))
 ```
 
-Validators return:
+## Development
 
+```bash
+pnpm install
+pnpm dev        # build the packages and start the playground
+pnpm test
+pnpm typecheck
+pnpm build
 ```
-string | null
-```
 
-- `null` → valid
-- `string` → error message
-
----
-
-## Why This Library?
-
-This library was built to:
-
-- Provide Angular Reactive Forms–like architecture in React
-- Keep full control over state
-- Avoid heavy abstraction layers
-- Stay dependency-free
-- Be fully TypeScript friendly
-
----
-
-## Design Principles
-
-- Minimal API surface
-- Maximum flexibility
-- Composable architecture
-- Predictable state updates
-- Small bundle size
-
----
-
-## Roadmap
-
-- [ ] Async validators
-- [ ] FieldArray support
-- [ ] Nested object support
-- [ ] DevTools integration
-- [ ] Performance optimizations
-- [ ] Schema-based validation mode
-
----
-
-## Contributing
-
-Pull requests are welcome.
-
-If you’d like to discuss major changes, open an issue first.
-
----
-
-## Author
-Omkar Joshi  
-GitHub: https://github.com/joshi-omkar
+Terms are defined in [GLOSSARY.md](./GLOSSARY.md), and design decisions in [docs/adr](./docs/adr).
