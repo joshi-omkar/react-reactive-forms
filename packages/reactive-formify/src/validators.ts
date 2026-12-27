@@ -3,7 +3,7 @@ import {
   type FieldError,
   type PathRef,
   type RuleContext,
-} from '@react-formflow/core'
+} from './core'
 
 export interface RuleOptions<T = any> {
   message?: string

@@ -1,6 +1,4 @@
-import { createForm, each } from '@react-formflow/core'
-import { useField, useForm } from '@react-formflow/react'
-import { required } from '@react-formflow/validators'
+import { createForm, each, required, useField, useForm } from 'reactive-formify'
 import { Inspect, TextField } from './ui'
 
 // Made without React. A test or a plain script could use it the same way.

@@ -3,10 +3,13 @@
   "compilerOptions": {
     "noEmit": true,
     "jsx": "react-jsx",
-    "types": ["node"],
-    "paths": {
-      "@react-formflow/*": ["./packages/*/src/index.ts"]
-    }
+    "types": [
+      "node"
+    ]
   },
-  "include": ["packages/*/tests", "packages/*/src", "vitest.config.ts"]
+  "include": [
+    "packages/*/tests",
+    "packages/*/src",
+    "vitest.config.ts"
+  ]
 }

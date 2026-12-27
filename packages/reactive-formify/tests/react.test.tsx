@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
-import { createForm, each, type Field } from '@react-formflow/core'
-import { required } from '@react-formflow/validators'
+import { createForm, each, type Field } from '../src/core'
+import { required } from '../src/validators'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { FormProvider, useField, useForm, useFormContext, useFormState } from '../src'
+import { FormProvider, useField, useForm, useFormContext, useFormState } from '../src/react'
 
 const consoleError = vi.spyOn(console, 'error')
 beforeEach(() => void consoleError.mockClear())

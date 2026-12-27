@@ -4,7 +4,7 @@ import {
   type FormOptions,
   type OnInvalid,
   type OnValid,
-} from '@react-formflow/core'
+} from '../core'
 import { useState } from 'react'
 
 export interface ReactForm<T> extends Form<T> {

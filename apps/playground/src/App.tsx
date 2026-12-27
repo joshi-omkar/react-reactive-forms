@@ -38,7 +38,7 @@ export default function App() {
     <>
       <header>
         <div>
-          <h1>React Formflow</h1>
+          <h1>Reactive Formify</h1>
           <p>
             Typed React forms where rules rerun when the fields they read change.
             Edit any example to see its form update.
@@ -97,7 +97,8 @@ export default function App() {
       </main>
 
       <footer>
-        Not on npm yet. To use it, clone the repository and follow the README.
+        Install it with <code>npm install reactive-formify</code>. The README has the
+        full guide.
       </footer>
     </>
   )

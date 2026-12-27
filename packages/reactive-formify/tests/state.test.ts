@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createForm, each, validate, type PathRef } from '../src'
+import { createForm, each, validate, type PathRef } from '../src/core'
 
 const required = (path: PathRef<string>) =>
   validate(path, ({ value }) => (value ? null : { kind: 'required' }))

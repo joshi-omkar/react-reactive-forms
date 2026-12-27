@@ -1,4 +1,4 @@
-# React Formflow
+# Reactive Formify
 
 A form library that models a form as plain data plus rules, independent of any UI framework, with bindings for React.
 

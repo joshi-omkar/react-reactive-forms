@@ -1,6 +1,11 @@
-import { validate } from '@react-formflow/core'
-import { useField, useForm } from '@react-formflow/react'
-import { email, minLength, required } from '@react-formflow/validators'
+import {
+  email,
+  minLength,
+  required,
+  useField,
+  useForm,
+  validate,
+} from 'reactive-formify'
 import { Checkbox, Inspect, TextField } from './ui'
 
 export default function SignUp() {

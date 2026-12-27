@@ -1,4 +1,4 @@
-# React Formflow
+# Reactive Formify
 
 A typed form library for React. A form is plain data plus rules, and everything else, such as whether it's valid or has unsaved changes, is worked out from them.
 
@@ -10,22 +10,29 @@ The design follows [Angular signal forms](https://angular.dev/guide/forms/signal
 - Works without React too
 - One small runtime dependency, [`@preact/signals-core`](https://github.com/preactjs/signals)
 
-## Packages
+[**Try the live examples**](https://joshi-omkar.github.io/react-reactive-forms/)
 
-| Package | Contents |
-|---|---|
-| `@react-formflow/core` | The form engine: `createForm`, `validate`, `validateAsync`, `each` |
-| `@react-formflow/react` | `useForm`, `useField`, `useFormState`, `FormProvider`, `useFormContext` |
-| `@react-formflow/validators` | `required`, `minLength`, `maxLength`, `pattern`, `email` |
+## Install
 
-The packages aren't on npm yet. To try them, clone this repository and [run the playground](#development).
+```bash
+npm install reactive-formify
+```
+
+It needs React 18 or later. Code that doesn't use React can import from `reactive-formify/core`, which leaves out the hooks.
+
+> **Upgrading from 0.1?** Version 0.2 is a new design, and code written for 0.1 won't work with it. `useReactiveForm` is replaced by `useForm`, and rules are now attached to fields.
 
 ## Quick start
 
 ```tsx
-import type { Field } from '@react-formflow/core'
-import { useField, useForm } from '@react-formflow/react'
-import { email, minLength, required } from '@react-formflow/validators'
+import {
+  email,
+  minLength,
+  required,
+  useField,
+  useForm,
+  type Field,
+} from 'reactive-formify'
 
 function LoginForm() {
   const form = useForm({
@@ -169,6 +176,8 @@ const form = useFormContext<MyFormValues>()
 A form can also be made outside React and passed to `useForm`:
 
 ```ts
+import { createForm } from 'reactive-formify/core'
+
 const form = createForm({ initialValues: { name: '' } })
 
 form.setValue(form.fields.name, 'Ada')
@@ -180,10 +189,14 @@ const unsubscribe = form.subscribe(() => console.log(form.getState().value))
 
 ```bash
 pnpm install
-pnpm dev        # build the packages and start the playground
+pnpm dev        # build the library and start the playground
 pnpm test
 pnpm typecheck
 pnpm build
 ```
 
-Terms are defined in [GLOSSARY.md](./GLOSSARY.md), and design decisions in [docs/adr](./docs/adr).
+Terms are defined in [GLOSSARY.md](https://github.com/joshi-omkar/react-reactive-forms/blob/master/GLOSSARY.md), and design decisions in [docs/adr](https://github.com/joshi-omkar/react-reactive-forms/tree/master/docs/adr).
+
+## License
+
+[MIT](https://github.com/joshi-omkar/react-reactive-forms/blob/master/LICENSE)

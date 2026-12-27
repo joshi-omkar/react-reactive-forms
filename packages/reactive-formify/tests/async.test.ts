@@ -6,7 +6,7 @@ import {
   validateAsync,
   type AsyncRuleContext,
   type RuleResult,
-} from '../src'
+} from '../src/core'
 
 beforeEach(() => void vi.useFakeTimers())
 afterEach(() => void vi.useRealTimers())

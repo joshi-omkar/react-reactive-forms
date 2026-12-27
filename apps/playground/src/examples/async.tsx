@@ -1,6 +1,4 @@
-import { validateAsync } from '@react-formflow/core'
-import { useForm } from '@react-formflow/react'
-import { minLength, required } from '@react-formflow/validators'
+import { minLength, required, useForm, validateAsync } from 'reactive-formify'
 import { useState } from 'react'
 import { Inspect, TextField } from './ui'
 

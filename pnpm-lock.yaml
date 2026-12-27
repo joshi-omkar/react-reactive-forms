@@ -62,15 +62,6 @@ importers:
       '@lezer/highlight':
         specifier: ^1.2.5
         version: 1.2.5
-      '@react-formflow/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@react-formflow/react':
-        specifier: workspace:*
-        version: link:../../packages/react
-      '@react-formflow/validators':
-        specifier: workspace:*
-        version: link:../../packages/validators
       codemirror:
         specifier: ^6.0.2
         version: 6.0.2
@@ -80,6 +71,9 @@ importers:
       react-dom:
         specifier: ^18.2.0
         version: 18.3.1(react@18.3.1)
+      reactive-formify:
+        specifier: workspace:*
+        version: link:../../packages/reactive-formify
       sucrase:
         specifier: ^3.35.1
         version: 3.35.1
@@ -100,42 +94,18 @@ importers:
         specifier: ^5.2.0
         version: 5.4.21(@types/node@20.19.43)
 
-  packages/core:
+  packages/reactive-formify:
     dependencies:
       '@preact/signals-core':
         specifier: ^1.15.0
         version: 1.15.0
     devDependencies:
-      tsup:
-        specifier: ^8.0.0
-        version: 8.5.1(typescript@5.9.3)
-      typescript:
-        specifier: ^5.4.0
-        version: 5.9.3
-
-  packages/react:
-    devDependencies:
-      '@react-formflow/core':
-        specifier: workspace:*
-        version: link:../core
       '@types/react':
         specifier: ^18.2.0
         version: 18.3.28
       react:
         specifier: ^18.2.0
         version: 18.3.1
-      tsup:
-        specifier: ^8.0.0
-        version: 8.5.1(typescript@5.9.3)
-      typescript:
-        specifier: ^5.4.0
-        version: 5.9.3
-
-  packages/validators:
-    devDependencies:
-      '@react-formflow/core':
-        specifier: workspace:*
-        version: link:../core
       tsup:
         specifier: ^8.0.0
         version: 8.5.1(typescript@5.9.3)

@@ -1,6 +1,6 @@
-import { createForm, type FieldPath } from '@react-formflow/core'
+import { createForm, type FieldPath } from '../src/core'
 import { describe, expect, it } from 'vitest'
-import { email, maxLength, minLength, pattern, required } from '../src'
+import { email, maxLength, minLength, pattern, required } from '../src/validators'
 
 function errorsFor<T>(value: T, rule: (path: FieldPath<T>) => void) {
   const form = createForm<{ field: T }>({

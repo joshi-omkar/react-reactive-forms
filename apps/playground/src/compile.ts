@@ -1,17 +1,13 @@
-import * as core from '@react-formflow/core'
-import * as bindings from '@react-formflow/react'
-import * as validators from '@react-formflow/validators'
 import * as React from 'react'
 import * as jsxRuntime from 'react/jsx-runtime'
+import * as formify from 'reactive-formify'
 import { transform } from 'sucrase'
 import * as ui from './examples/ui'
 
 const modules: Record<string, unknown> = {
   react: React,
   'react/jsx-runtime': jsxRuntime,
-  '@react-formflow/core': core,
-  '@react-formflow/react': bindings,
-  '@react-formflow/validators': validators,
+  'reactive-formify': formify,
   './ui': ui,
 }
 

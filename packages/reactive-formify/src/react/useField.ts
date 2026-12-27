@@ -3,7 +3,7 @@ import {
   type FieldHandle,
   type FieldRef,
   type FieldState,
-} from '@react-formflow/core'
+} from '../core'
 import { useMemo, useSyncExternalStore } from 'react'
 
 export interface InputProps {

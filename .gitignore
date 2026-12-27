@@ -46,3 +46,7 @@ temp/
 
 # Vite
 *.local
+
+# Copied from the root when packing
+packages/reactive-formify/README.md
+packages/reactive-formify/LICENSE

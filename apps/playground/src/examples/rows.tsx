@@ -1,6 +1,4 @@
-import { each, validate } from '@react-formflow/core'
-import { useField, useForm } from '@react-formflow/react'
-import { required } from '@react-formflow/validators'
+import { each, required, useField, useForm, validate } from 'reactive-formify'
 import { Inspect, NumberField, TextField } from './ui'
 
 interface Order {

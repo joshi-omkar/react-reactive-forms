@@ -1,5 +1,10 @@
-import type { Field, FieldError, Form } from '@react-formflow/core'
-import { useField, useFormState } from '@react-formflow/react'
+import {
+  type Field,
+  type FieldError,
+  type Form,
+  useField,
+  useFormState,
+} from 'reactive-formify'
 import { useId, type ReactNode } from 'react'
 
 interface FieldProps<T> {

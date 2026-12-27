@@ -1,4 +1,4 @@
-import type { Form, FormState } from '@react-formflow/core'
+import type { Form, FormState } from '../core'
 import { useSyncExternalStore } from 'react'
 
 /** Reads the state of a whole form, re-rendering whenever it changes. */
